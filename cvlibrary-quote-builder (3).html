@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV-Library · Quote Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1a3061; --green:#78be20; --white:#fff; --off-white:#f7f9fc; --grey-light:#edf1f7; --grey-mid:#c8d3e8; --grey-text:#6b7a99; --red:#e53e3e; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--navy);min-height:100vh}
+  header{background:var(--navy);padding:16px 48px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+  header::after{content:'';position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:rgba(120,190,32,.12)}
+  header::before{content:'';position:absolute;right:80px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(120,190,32,.07)}
+  .hr{text-align:right;position:relative;z-index:1}
+  .hr p{color:rgba(255,255,255,.65);font-size:12px;line-height:1.7}
+  .hr strong{color:#fff;font-weight:600}
+  .band{background:var(--green);padding:10px 48px;display:flex;align-items:center;gap:10px}
+  .band p{font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;color:var(--navy);letter-spacing:.5px;text-transform:uppercase}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--navy);opacity:.4}
+  main{padding:36px 48px 160px;max-width:1100px;margin:0 auto}
+  .sb{margin-bottom:36px}
+  .sh{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .si{width:40px;height:40px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .si svg{width:20px;height:20px;fill:var(--green)}
+  .sl{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:800;color:var(--navy)}
+  .ss{font-size:12px;color:var(--grey-text);margin-top:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .card{background:#fff;border-radius:12px;box-shadow:0 2px 14px rgba(26,48,97,.07);border:2px solid transparent;transition:border-color .2s,box-shadow .2s;overflow:hidden}
+  .card.active{border-color:var(--green);box-shadow:0 4px 20px rgba(120,190,32,.18)}
+  .ct{background:var(--navy);padding:14px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cn{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:#fff;line-height:1.3}
+  .cp{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:900;color:var(--green);white-space:nowrap}
+  .cb{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px}
+  .tr{display:flex;align-items:center;gap:10px}
+  .tl{font-size:12px;font-weight:500;color:var(--grey-text)}
+  .toggle{position:relative;width:40px;height:22px;cursor:pointer}
+  .toggle input{opacity:0;width:0;height:0}
+  .slider{position:absolute;top:0;left:0;right:0;bottom:0;background:var(--grey-mid);border-radius:22px;transition:.2s}
+  .slider::before{content:'';position:absolute;width:16px;height:16px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+  .toggle input:checked+.slider{background:var(--green)}
+  .toggle input:checked+.slider::before{transform:translateX(18px)}
+  .cg{display:flex;flex-direction:column;gap:4px}
+  .cl{font-size:11px;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+  select,input[type=number]{width:100%;padding:8px 12px;border:1.5px solid var(--grey-mid);border-radius:8px;font-family:'Inter',sans-serif;font-size:13px;color:var(--navy);background:var(--off-white);outline:none;transition:border-color .15s;-webkit-appearance:none;appearance:none}
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231a3061' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+  select:focus,input[type=number]:focus{border-color:var(--green);background:#fff}
+  select:disabled,input[type=number]:disabled{opacity:.4;cursor:not-allowed}
+  .qr{display:flex;align-items:center;gap:8px}
+  .qb{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--grey-mid);background:#fff;color:var(--navy);font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,border-color .15s}
+  .qb:hover:not(:disabled){background:var(--green);border-color:var(--green);color:#fff}
+  .qb:disabled{opacity:.3;cursor:not-allowed}
+  input.qi{text-align:center;width:60px;flex-shrink:0}
+  .lt{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--grey-text);text-align:right;border-top:1px solid var(--grey-light);padding-top:8px;margin-top:2px}
+  .lt span{color:var(--navy);font-size:14px}
+  .bar{position:sticky;bottom:0;background:var(--navy);padding:0 48px;z-index:100;box-shadow:0 -4px 24px rgba(26,48,97,.2)}
+  .bi{max-width:1100px;margin:0 auto;padding:18px 0;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .chips{flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .chip{background:rgba(255,255,255,.1);border-radius:6px;padding:4px 10px;font-size:12px;color:rgba(255,255,255,.8);font-family:'Montserrat',sans-serif;font-weight:600}
+  .chip .cv{color:var(--green)}
+  .ni{font-size:12px;color:rgba(255,255,255,.4);font-style:italic}
+  .br{display:flex;align-items:center;gap:20px;flex-shrink:0}
+  .dw{display:flex;align-items:center;gap:8px}
+  .dw label{font-size:12px;color:rgba(255,255,255,.65);font-weight:500;white-space:nowrap}
+  .di{width:72px;padding:6px 10px;border:1.5px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(255,255,255,.08);color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;text-align:center;outline:none;transition:border-color .15s}
+  .di:focus{border-color:var(--green)}
+  .tb{text-align:right}
+  .stl{font-size:12px;color:rgba(255,255,255,.5)}
+  .stl span{color:rgba(255,255,255,.75);font-weight:600}
+  .gt{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;color:#fff;letter-spacing:-.5px}
+  .gt small{font-size:12px;font-weight:500;color:rgba(255,255,255,.5)}
+  .sv{font-size:11px;color:var(--green);font-weight:600;margin-top:1px}
+  footer{background:var(--navy);padding:20px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer p{font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.6}
+  footer strong{color:rgba(255,255,255,.8)}
+  .fg{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px}
+  .sh-row{display:flex;flex-direction:column}
+  @media(max-width:700px){header,main,.band,.bar,footer{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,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" alt="CV-Library" style="height:100px;display:block;position:relative;z-index:1">
+  <div class="hr">
+    <p><strong>Tom Wakeford</strong> &middot; Business Development Executive</p>
+    <p>t.wakeford@cv-library.co.uk</p>
+    <p>01252 810995</p>
+  </div>
+</header>
+<div class="band">
+  <p>Job Advertising</p><div class="dot"></div>
+  <p>CV Database</p><div class="dot"></div>
+  <p>Employer Branding</p><div class="dot"></div>
+  <p>Candidate Marketing</p><div class="dot"></div>
+  <p>Additional Marketing</p><div class="dot"></div>
+  <p>Toggle products on &mdash; total updates live below</p>
+</div>
+<main>
+  <div class="sb"><div class="sh"><div class="si"><svg viewBox="0 0 24 24"><path d="M20 7h-3V6a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3v1H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2ZM9 6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1H9Zm11 14H4V9h16Z"/></svg></div><div class="sh-row"><div class="sl">Job Advertising</div><div class="ss">Enter quantity &mdash; tier pricing applied automatically</div></div></div><div class="grid" id="adGrid"></div></div>
+  <div class="sb"><div class="sh"><div class="si"><svg viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4Zm6 14c0 .55-2.24 2-6 2s-6-1.45-6-2v-2.23C7.34 15.56 9.58 16 12 16s4.66-.44 6-1.23Zm0-5c0 .55-2.24 2-6 2s-6-1.45-6-2V9.77C7.34 10.56 9.58 11 12 11s4.66-.44 6-1.23ZM12 9C8.24 9 6 7.55 6 7s2.24-2 6-2 6 1.45 6 2-2.24 2-6 2Z"/></svg></div><div class="sh-row"><div class="sl">CV Database Access</div><div class="ss">Select company size and subscription duration</div></div></div><div class="grid" id="cvdbGrid"></div></div>
+  <div class="sb"><div class="sh"><div class="si"><svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z"/></svg></div><div class="sh-row"><div class="sl">Employer Branding &amp; Profile</div><div class="ss">Add branding products to your quote</div></div></div><div class="grid" id="brandGrid"></div></div>
+  <div class="sb"><div class="sh"><div class="si"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5Z"/></svg></div><div class="sh-row"><div class="sl">Candidate Marketing</div><div class="ss">Targeted emails and SmartShot campaigns</div></div></div><div class="grid" id="mktGrid"></div></div>
+  <div class="sb"><div class="sh"><div class="si"><svg viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg></div><div class="sh-row"><div class="sl">Additional Marketing Products</div><div class="ss">Display, social and email marketing add-ons</div></div></div><div class="grid" id="addGrid"></div></div>
+</main>
+<div class="bar"><div class="bi">
+  <div class="chips" id="chips"><span class="ni">No products selected yet</span></div>
+  <div class="br">
+    <div class="dw"><label for="disc">Discount</label><input class="di" id="disc" type="number" min="0" max="100" step="0.5" value="0"><span style="color:rgba(255,255,255,.65);font-size:13px">%</span></div>
+    <div class="tb">
+      <div class="stl" id="stl" style="display:none">Subtotal <span id="stv"></span></div>
+      <div class="gt" id="gt">&pound;0.00 <small>exc. VAT</small></div>
+      <div class="sv" id="sv" style="display:none"></div>
+    </div>
+  </div>
+</div></div>
+<footer>
+  <div><p><strong>Tom Wakeford</strong> &middot; Business Development Executive &middot; CV-Library</p><p>t.wakeford@cv-library.co.uk &middot; 01252 810995</p></div>
+  <div style="text-align:right"><div class="fg">cv-library.co.uk</div><p style="margin-top:2px">All prices exclude VAT &middot; Prices subject to change</p></div>
+</footer>
+<script>
+// ── PRICING ──────────────────────────────────────────────────
+function adRate(qty,type){
+  const t={'Client Branded':[[1,10,70],[11,25,60],[26,50,50],[51,100,40],[101,200,30],[201,500,25],[501,1000,22],[1001,1e9,20]],'Featured':[[1,10,145],[11,25,120],[26,50,95],[51,100,80],[101,200,60],[201,500,50],[501,1000,45],[1001,1e9,40]],'Premium Featured':[[1,10,275],[11,25,225],[26,50,175],[51,100,150],[101,200,125],[201,500,110],[501,1000,99]],'Regionwide':[[1,10,349],[11,25,249],[26,50,199]],'Nationwide':[[1,10,849],[11,25,749],[26,50,649]]};
+  for(const [lo,hi,p] of(t[type]||[]))if(qty>=lo&&qty<=hi)return p;
+  return null;
+}
+const cvdb={under250:{'1 Month':{b:399,a:199},'3 Months':{b:999,a:449},'6 Months':{b:1799,a:899},'12 Months':{b:2999,a:1499}},over250:{'1 Month':{b:699,a:233},'3 Months':{b:1799,a:599},'6 Months':{b:3299,a:1099},'12 Months':{b:5999,a:1999}}};
+function dlPrice(q){let c=0;if(q<=0)return 0;c+=Math.min(q,499)*5;if(q>499)c+=Math.min(q-499,500)*3;if(q>999)c+=(q-999)*2.5;return c;}
+const brands={'Bespoke Company Profile':{p:699,u:'per year'},'Home Page Button':{p:699,u:'per month'}};
+const emails={'10,000 sends':1249,'50,000 sends':2999,'100,000 sends':3999};
+const socialPkg={'30,000 impressions':1000,'50,000 impressions':1500};
+const spotPkg={'Standard (£200)':200,'Headline (£1,000)':1000};
+
+// ── STATE & HELPERS ──────────────────────────────────────────
+const S={};
+function fmt(n){return'£'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function tog(id){return`<label class="toggle"><input type="checkbox" id="${id}"><span class="slider"></span></label>`;}
+function card(id,name,priceId,bodyHtml){
+  const d=document.createElement('div');d.className='card';d.id='card_'+id;
+  d.innerHTML=`<div class="ct"><div class="cn">${name}</div><div class="cp" id="${priceId}">—</div></div><div class="cb">${bodyHtml}</div>`;
+  return d;
+}
+function onToggle(id,cb){document.getElementById('toggle_'+id).addEventListener('change',function(){S[id].on=this.checked;document.getElementById('card_'+id).classList.toggle('active',this.checked);cb(this.checked);recalc();});}
+function stepNum(elId,delta,min){const el=document.getElementById(elId);el.value=Math.max(min,+(el.value||0)+delta);recalc();}
+
+// ── BUILD: JOB ADS ───────────────────────────────────────────
+function buildAds(){
+  const types=['Client Branded','Featured','Premium Featured','Regionwide','Nationwide'];
+  const g=document.getElementById('adGrid');
+  types.forEach(t=>{
+    const id='ad_'+t.replace(/\s+/g,'_');S[id]={on:false,qty:1,type:t};
+    const body=`<div class="tr">${tog('toggle_'+id)}<span class="tl">Include in quote</span></div>
+      <div class="cg"><div class="cl">Number of postings</div>
+        <div class="qr"><button class="qb" id="m_${id}" onclick="stepNum('q_${id}',-1,1)" disabled>−</button>
+        <input class="qi" type="number" min="1" value="1" id="q_${id}" oninput="recalc()" disabled>
+        <button class="qb" id="p_${id}" onclick="stepNum('q_${id}',1,1)" disabled>+</button></div></div>
+      <div class="lt" id="lt_${id}">—</div>`;
+    const c=card(id,t,'pr_'+id,body);g.appendChild(c);
+    onToggle(id,on=>{['q_'+id,'m_'+id,'p_'+id].forEach(x=>{const el=document.getElementById(x);if(el)el.disabled=!on;});});
+    document.getElementById('q_'+id).addEventListener('input',()=>recalc());
+  });
+}
+
+// ── BUILD: CV DATABASE ───────────────────────────────────────
+function buildCVDB(){
+  const g=document.getElementById('cvdbGrid');
+  // Subscription
+  const id='cvdb_sub';S[id]={on:false,size:'under250',dur:'1 Month',addl:0};
+  const body=`<div class="tr">${tog('toggle_'+id)}<span class="tl">Include in quote</span></div>
+    <div class="cg"><div class="cl">Company Size</div>
+      <select id="sz_${id}" disabled onchange="recalc()"><option value="under250">Under 250 employees (2 users)</option><option value="over250">Over 250 employees (3 users)</option></select></div>
+    <div class="cg"><div class="cl">Duration</div>
+      <select id="dr_${id}" disabled onchange="recalc()"><option>1 Month</option><option>3 Months</option><option>6 Months</option><option>12 Months</option></select></div>
+    <div class="cg"><div class="cl">Additional Licences</div>
+      <div class="qr"><button class="qb" id="m_${id}" onclick="stepNum('q_${id}',-1,0)" disabled>−</button>
+      <input class="qi" type="number" min="0" value="0" id="q_${id}" oninput="recalc()" disabled>
+      <button class="qb" id="p_${id}" onclick="stepNum('q_${id}',1,0)" disabled>+</button></div></div>
+    <div class="lt" id="lt_${id}">—</div>`;
+  const cv=card(id,'CV Database Subscription','pr_'+id,body);g.appendChild(cv);
+  onToggle(id,on=>{['sz_'+id,'dr_'+id,'q_'+id,'m_'+id,'p_'+id].forEach(x=>{const el=document.getElementById(x);if(el)el.disabled=!on;});});
+  document.getElementById('sz_'+id).addEventListener('change',()=>recalc());
+  document.getElementById('dr_'+id).addEventListener('change',()=>recalc());
+
+  // Downloads
+  const did='cvdb_dl';S[did]={on:false,qty:100};
+  const dbody=`<div class="tr">${tog('toggle_'+did)}<span class="tl">Include in quote</span></div>
+    <div class="cg"><div class="cl">Number of downloads</div>
+      <div class="qr"><button class="qb" id="m_${did}" onclick="stepNum('q_${did}',-100,1)" disabled>−</button>
+      <input class="qi" type="number" min="1" value="100" style="width:80px" id="q_${did}" oninput="recalc()" disabled>
+      <button class="qb" id="p_${did}" onclick="stepNum('q_${did}',100,1)" disabled>+</button></div></div>
+    <div style="font-size:11px;color:var(--grey-text);line-height:1.5"><b style="color:var(--navy)">Cascading:</b> £5.00 (1–499) &middot; £3.00 (500–999) &middot; £2.50 (1,000+)</div>
+    <div class="lt" id="lt_${did}">—</div>`;
+  const dc=card(did,'CV Download Credits','pr_'+did,dbody);g.appendChild(dc);
+  onToggle(did,on=>{['q_'+did,'m_'+did,'p_'+did].forEach(x=>{const el=document.getElementById(x);if(el)el.disabled=!on;});});
+}
+
+// ── BUILD: BRANDING ──────────────────────────────────────────
+function buildBranding(){
+  const g=document.getElementById('brandGrid');
+  Object.entries(brands).forEach(([name,{p,u}])=>{
+    const id='br_'+name.replace(/\s+/g,'_');S[id]={on:false,qty:1,p};
+    const body=`<div class="tr">${tog('toggle_'+id)}<span class="tl">Include in quote</span></div>
+      <div class="cg"><div class="cl">Quantity (${u})</div>
+        <div class="qr"><button class="qb" id="m_${id}" onclick="stepNum('q_${id}',-1,1)" disabled>−</button>
+        <input class="qi" type="number" min="1" value="1" id="q_${id}" oninput="recalc()" disabled>
+        <button class="qb" id="p_${id}" onclick="stepNum('q_${id}',1,1)" disabled>+</button></div></div>
+      <div class="lt" id="lt_${id}">—</div>`;
+    const c=card(id,name,'pr_'+id,body);g.appendChild(c);
+    document.getElementById('pr_'+id).textContent=fmt(p);
+    onToggle(id,on=>{['q_'+id,'m_'+id,'p_'+id].forEach(x=>{const el=document.getElementById(x);if(el)el.disabled=!on;});});
+  });
+}
+
+// ── BUILD: CANDIDATE MARKETING ───────────────────────────────
+function buildMkt(){
+  const g=document.getElementById('mktGrid');
+  // Emails
+  const eid='mkt_email';S[eid]={on:false,vol:'10,000 sends',qty:1};
+  const eb=`<div class="tr">${tog('toggle_'+eid)}<span class="tl">Include in quote</span></div>
+    <div class="cg"><div class="cl">Send Volume</div>
+      <select id="vl_${eid}" disabled onchange="recalc()"><option>10,000 sends</option><option>50,000 sends</option><option>100,000 sends</option></select></div>
+    <div class="cg"><div class="cl">Number of campaigns</div>
+      <div class="qr"><button class="qb" id="m_${eid}" onclick="stepNum('q_${eid}',-1,1)" disabled>−</button>
+      <input class="qi" type="number" min="1" value="1" id="q_${eid}" oninput="recalc()" disabled>
+      <button class="qb" id="p_${eid}" onclick="stepNum('q_${eid}',1,1)" disabled>+</button></div></div>
+    <div class="lt" id="lt_${eid}">—</div>`;
+  const ec=card(eid,'Targeted Candidate Emails','pr_'+eid,eb);g.appendChild(ec);
+  onToggle(eid,on=>{['vl_'+eid,'q_'+eid,'m_'+eid,'p_'+eid].forEach(x=>{const el=document.getElementById(x);if(el)el.disabled=!on;});});
+  document.getElementById('vl_'+eid).addEventListener('change',()=>recalc());
+  // SmartShot
+  const sid='mkt_smart';S[sid]={on:false,qty:1};
+  const sb=`<div class="tr">${tog('toggle_'+sid)}<span class="tl">Include in quote</span></div>
+    <div class="cg"><div class="cl">Number of campaigns (500 sends each)</div>
+      <div class="qr"><button class="qb" id="m_${sid}" onclick="stepNum('q_${sid}',-1,1)" disabled>−</button>
+      <input class="qi" type="number" min="1" value="1" id="q_${sid}" oninput="recalc()" disabled>
+      <button class="qb" id="p_${sid}" onclick="stepNum('q_${sid}',1,1)" disabled>+</button></div></div>
+    <div class="lt" id="lt_${sid}">—</div>`;
+  const sc=card(sid,'SmartShot','pr_'+sid,sb);g.appendChild(sc);
+  document.getElementById('pr_'+sid).textContent='£299 / campaign';
+  onToggle(sid,on=>{['q_'+sid,'m_'+sid,'p_'+sid].forEach(x=>{const el=document.getElementById(x);if(el)el.disabled=!on;});});
+}
+
+// ── BUILD: ADDITIONAL MARKETING ──────────────────────────────
+function buildAdd(){
+  const g=document.getElementById('addGrid');
+
+  function simpleQty(id,name,unitPrice,unitLabel){
+    S[id]={on:false,qty:1,p:unitPrice};
+    const b=`<div class="tr">${tog('toggle_'+id)}<span class="tl">Include in quote</span></div>
+      <div class="cg"><div class="cl">${unitLabel}</div>
+        <div class="qr"><button class="qb" id="m_${id}" onclick="stepNum('q_${id}',-1,1)" disabled>−</button>
+        <input class="qi" type="number" min="1" value="1" id="q_${id}" oninput="recalc()" disabled>
+        <button class="qb" id="p_${id}" onclick="stepNum('q_${id}',1,1)" disabled>+</button></div></div>
+      <div class="lt" id="lt_${id}">—</div>`;
+    const c=card(id,name,'pr_'+id,b);g.appendChild(c);
+    document.getElementById('pr_'+id).textContent=fmt(unitPrice);
+    onToggle(id,on=>{['q_'+id,'m_'+id,'p_'+id].forEach(x=>{const el=document.getElementById(x);if(el)el.disabled=!on;});});
+  }
+
+  // CPM
+  const cid='add_cpm';S[cid]={on:false,imp:10000};
+  const cb=`<div class="tr">${tog('toggle_'+cid)}<span class="tl">Include in quote</span></div>
+    <div class="cg"><div class="cl">Impressions</div>
+      <div class="qr"><button class="qb" id="m_${cid}" onclick="stepNum('q_${cid}',-1000,1000)" disabled>−</button>
+      <input class="qi" type="number" min="1000" step="1000" value="10000" style="width:90px" id="q_${cid}" oninput="recalc()" disabled>
+      <button class="qb" id="p_${cid}" onclick="stepNum('q_${cid}',1000,1000)" disabled>+</button></div></div>
+    <div class="lt" id="lt_${cid}">—</div>`;
+  const cc=card(cid,'CPM Banners (Onsite)','pr_'+cid,cb);g.appendChild(cc);
+  document.getElementById('pr_'+cid).textContent='£15 / 1,000 impr.';
+  onToggle(cid,on=>{['q_'+cid,'m_'+cid,'p_'+cid].forEach(x=>{const el=document.getElementById(x);if(el)el.disabled=!on;});});
+
+  // DE&I CPM
+  const did='add_deicpm';S[did]={on:false,imp:10000};
+  const db=`<div class="tr">${tog('toggle_'+did)}<span class="tl">Include in quote</span></div>
+    <div class="cg"><div class="cl">Impressions</div>
+      <div class="qr"><button class="qb" id="m_${did}" onclick="stepNum('q_${did}',-1000,1000)" disabled>−</button>
+      <input class="qi" type="number" min="1000" step="1000" value="10000" style="width:90px" id="q_${did}" oninput="recalc()" disabled>
+      <button class="qb" id="p_${did}" onclick="stepNum('q_${did}',1000,1000)" disabled>+</button></div></div>
+    <div class="lt" id="lt_${did}">—</div>`;
+  const dc=card(did,'DE&amp;I CPM Banners','pr_'+did,db);g.appendChild(dc);
+  document.getElementById('pr_'+did).textContent='£30 / 1,000 impr.';
+  onToggle(did,on=>{['q_'+did,'m_'+did,'p_'+did].forEach(x=>{const el=document.getElementById(x);if(el)el.disabled=!on;});});
+
+  // Social Boost
+  const sbid='add_social';S[sbid]={on:false,pkg:'30,000 impressions',qty:1};
+  const sbb=`<div class="tr">${tog('toggle_'+sbid)}<span class="tl">Include in quote</span></div>
+    <div class="cg"><div class="cl">Package</div>
+      <select id="pk_${sbid}" disabled onchange="recalc()"><option>30,000 impressions</option><option>50,000 impressions</option></select></div>
+    <div class="cg"><div class="cl">Number of campaigns</div>
+      <div class="qr"><button class="qb" id="m_${sbid}" onclick="stepNum('q_${sbid}',-1,1)" disabled>−</button>
+      <input class="qi" type="number" min="1" value="1" id="q_${sbid}" oninput="recalc()" disabled>
+      <button class="qb" id="p_${sbid}" onclick="stepNum('q_${sbid}',1,1)" disabled>+</button></div></div>
+    <div class="lt" id="lt_${sbid}">—</div>`;
+  const sbc=card(sbid,'Social Boost Banner','pr_'+sbid,sbb);g.appendChild(sbc);
+  onToggle(sbid,on=>{['pk_'+sbid,'q_'+sbid,'m_'+sbid,'p_'+sbid].forEach(x=>{const el=document.getElementById(x);if(el)el.disabled=!on;});});
+  document.getElementById('pk_'+sbid).addEventListener('change',()=>recalc());
+
+  // LinkedIn Reel
+  simpleQty('add_linkedin','LinkedIn Job of the Week Reel',1000,'Number of reels');
+  // SameDaySend
+  simpleQty('add_sameday','SameDaySend Smartshot',500,'Campaigns (up to 500 sends each)');
+  // Top-Up eShot
+  simpleQty('add_topup','Re-engaging Top-Up eShot',300,'Units (2,000 sends each)');
+
+  // Industry Spotlight
+  const iid='add_spot';S[iid]={on:false,pkg:'Standard (£200)',qty:1};
+  const ib=`<div class="tr">${tog('toggle_'+iid)}<span class="tl">Include in quote</span></div>
+    <div class="cg"><div class="cl">Slot type</div>
+      <select id="pk_${iid}" disabled onchange="recalc()"><option>Standard (£200)</option><option>Headline (£1,000)</option></select></div>
+    <div class="cg"><div class="cl">Number of slots</div>
+      <div class="qr"><button class="qb" id="m_${iid}" onclick="stepNum('q_${iid}',-1,1)" disabled>−</button>
+      <input class="qi" type="number" min="1" value="1" id="q_${iid}" oninput="recalc()" disabled>
+      <button class="qb" id="p_${iid}" onclick="stepNum('q_${iid}',1,1)" disabled>+</button></div></div>
+    <div class="lt" id="lt_${iid}">—</div>`;
+  const ic=card(iid,'Industry Spotlight eShot','pr_'+iid,ib);g.appendChild(ic);
+  onToggle(iid,on=>{['pk_'+iid,'q_'+iid,'m_'+iid,'p_'+iid].forEach(x=>{const el=document.getElementById(x);if(el)el.disabled=!on;});});
+  document.getElementById('pk_'+iid).addEventListener('change',()=>recalc());
+}
+
+// ── RECALC ───────────────────────────────────────────────────
+function recalc(){
+  let sub=0;const chips=[];
+
+  function line(id,total,label,priceText){
+    const pe=document.getElementById('pr_'+id),le=document.getElementById('lt_'+id);
+    if(S[id]&&S[id].on){
+      if(pe&&priceText)pe.textContent=priceText;
+      if(le)le.innerHTML='Line total: <span>'+fmt(total)+'</span>';
+      sub+=total;chips.push({l:label,v:fmt(total)});
+    } else {
+      if(le)le.textContent='—';
+    }
+  }
+
+  // Ad types
+  ['Client Branded','Featured','Premium Featured','Regionwide','Nationwide'].forEach(t=>{
+    const id='ad_'+t.replace(/\s+/g,'_');
+    const qty=+(document.getElementById('q_'+id)?.value||1);
+    const rate=adRate(qty,t);const total=rate!==null?rate*qty:null;
+    const pe=document.getElementById('pr_'+id),le=document.getElementById('lt_'+id);
+    if(S[id]?.on){
+      if(total!==null){pe.textContent=fmt(rate)+'/post';le.innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:t,v:fmt(total)});}
+      else{pe.textContent='N/A';le.innerHTML='<span style="color:var(--red);font-size:11px">Not available at this volume</span>';}
+    } else {pe.textContent=rate!==null?fmt(rate)+'/post':'—';le.textContent='—';}
+  });
+
+  // CV DB sub
+  {const id='cvdb_sub';const sz=document.getElementById('sz_'+id)?.value||'under250';const dr=document.getElementById('dr_'+id)?.value||'1 Month';const addl=+(document.getElementById('q_'+id)?.value||0);const pr=cvdb[sz]?.[dr];const total=pr?pr.b+addl*pr.a:null;const pe=document.getElementById('pr_'+id),le=document.getElementById('lt_'+id);
+    if(S[id]?.on&&total!==null){pe.textContent=fmt(pr.b);le.innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:'CV Database',v:fmt(total)});}
+    else{if(pe&&pr)pe.textContent=fmt(pr.b);if(le)le.textContent='—';}}
+
+  // CV Downloads
+  {const id='cvdb_dl';const qty=+(document.getElementById('q_'+id)?.value||0);const total=dlPrice(qty);const pe=document.getElementById('pr_'+id),le=document.getElementById('lt_'+id);
+    if(S[id]?.on){pe.textContent=fmt(total);le.innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:'CV Downloads ('+qty+')',v:fmt(total)});}
+    else{pe.textContent='—';if(le)le.textContent='—';}}
+
+  // Branding
+  Object.entries(brands).forEach(([name,{p}])=>{
+    const id='br_'+name.replace(/\s+/g,'_');const qty=+(document.getElementById('q_'+id)?.value||1);const total=p*qty;
+    line(id,total,name,fmt(p));
+  });
+
+  // Emails
+  {const id='mkt_email';const vol=document.getElementById('vl_'+id)?.value||'10,000 sends';const qty=+(document.getElementById('q_'+id)?.value||1);const up=emails[vol]||0;const total=up*qty;
+    if(S[id]?.on){document.getElementById('pr_'+id).textContent=fmt(up)+'/campaign';document.getElementById('lt_'+id).innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:'Targeted Emails',v:fmt(total)});}
+    else{document.getElementById('pr_'+id).textContent=fmt(up)+'/campaign';document.getElementById('lt_'+id).textContent='—';}}
+
+  // SmartShot
+  {const id='mkt_smart';const qty=+(document.getElementById('q_'+id)?.value||1);const total=299*qty;
+    if(S[id]?.on){document.getElementById('lt_'+id).innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:'SmartShot',v:fmt(total)});}
+    else document.getElementById('lt_'+id).textContent='—';}
+
+  // CPM
+  {const id='add_cpm';const imp=+(document.getElementById('q_'+id)?.value||1000);const total=(imp/1000)*15;
+    if(S[id]?.on){document.getElementById('lt_'+id).innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:'CPM Banners',v:fmt(total)});}
+    else document.getElementById('lt_'+id).textContent='—';}
+
+  // DE&I CPM
+  {const id='add_deicpm';const imp=+(document.getElementById('q_'+id)?.value||1000);const total=(imp/1000)*30;
+    if(S[id]?.on){document.getElementById('lt_'+id).innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:'DE&I CPM',v:fmt(total)});}
+    else document.getElementById('lt_'+id).textContent='—';}
+
+  // Social Boost
+  {const id='add_social';const pkg=document.getElementById('pk_'+id)?.value||'30,000 impressions';const qty=+(document.getElementById('q_'+id)?.value||1);const up=socialPkg[pkg]||1000;const total=up*qty;
+    if(S[id]?.on){document.getElementById('pr_'+id).textContent=fmt(up);document.getElementById('lt_'+id).innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:'Social Boost',v:fmt(total)});}
+    else{document.getElementById('pr_'+id).textContent=fmt(up);document.getElementById('lt_'+id).textContent='—';}}
+
+  // LinkedIn
+  {const id='add_linkedin';const qty=+(document.getElementById('q_'+id)?.value||1);const total=1000*qty;
+    if(S[id]?.on){document.getElementById('lt_'+id).innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:'LinkedIn Reel',v:fmt(total)});}
+    else document.getElementById('lt_'+id).textContent='—';}
+
+  // SameDaySend
+  {const id='add_sameday';const qty=+(document.getElementById('q_'+id)?.value||1);const total=500*qty;
+    if(S[id]?.on){document.getElementById('lt_'+id).innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:'SameDaySend',v:fmt(total)});}
+    else document.getElementById('lt_'+id).textContent='—';}
+
+  // Top-Up
+  {const id='add_topup';const qty=+(document.getElementById('q_'+id)?.value||1);const total=300*qty;
+    if(S[id]?.on){document.getElementById('lt_'+id).innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:'Top-Up eShot',v:fmt(total)});}
+    else document.getElementById('lt_'+id).textContent='—';}
+
+  // Spotlight
+  {const id='add_spot';const pkg=document.getElementById('pk_'+id)?.value||'Standard (£200)';const qty=+(document.getElementById('q_'+id)?.value||1);const up=spotPkg[pkg]||200;const total=up*qty;
+    if(S[id]?.on){document.getElementById('pr_'+id).textContent=fmt(up);document.getElementById('lt_'+id).innerHTML='Line total: <span>'+fmt(total)+'</span>';sub+=total;chips.push({l:'Spotlight',v:fmt(total)});}
+    else{document.getElementById('pr_'+id).textContent=fmt(up);document.getElementById('lt_'+id).textContent='—';}}
+
+  // Totals
+  const disc=Math.min(100,Math.max(0,+document.getElementById('disc').value||0));
+  const saving=sub*(disc/100);const grand=sub-saving;
+  const ce=document.getElementById('chips');
+  ce.innerHTML=chips.length?chips.map(c=>`<span class="chip">${c.l} <span class="cv">${c.v}</span></span>`).join(''):'<span class="ni">No products selected yet</span>';
+  const stl=document.getElementById('stl'),sv=document.getElementById('sv'),gt=document.getElementById('gt');
+  if(disc>0&&sub>0){stl.style.display='block';document.getElementById('stv').textContent=fmt(sub);sv.style.display='block';sv.textContent='▼ Saving '+fmt(saving)+' ('+disc+'% discount)';}
+  else{stl.style.display='none';sv.style.display='none';}
+  gt.innerHTML=fmt(grand)+' <small>exc. VAT</small>';
+}
+
+document.getElementById('disc').addEventListener('input',recalc);
+
+// ── INIT ─────────────────────────────────────────────────────
+buildAds();buildCVDB();buildBranding();buildMkt();buildAdd();recalc();
+</script>
+</body>
+</html>
